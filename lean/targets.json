@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011744-9248-AliabadiZerbibSparsePavingMatroidMatchingOverAbelianGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a torsion-free abelian group or a cyclic group of prime order, written additively. Let $M$ and $N$ be finite loopless matroids over $G$ of the same positive rank $n$, with $N$ sparse paving. Suppose that $\\lvert E(M)\\rvert \\le \\lvert E(N)\\rvert$ and $0 \\notin E(N)$.\n\nMust $M$ be matched to $N$? That is, for every ordered basis $(a_1,\\ldots,a_n)$ of $M$, must there exist an ordered basis $(b_1,\\ldots,b_n)$ of $N$ such that $a_i+b_i\\notin E(M)$ for every $1\\le i\\le n$?",
+          "title": "Matching to a sparse paving matroid over an abelian group (Aliabadi–Zerbib, Question 2.2)",
+          "value": "The question tests whether a bound on ground-set sizes and sparse paving of the target suffice to lift additive matching to matchings of matroid bases over the two classes of groups in the paper."
+        },
+        "zh": {
+          "statement": "设 $G$ 为无挠阿贝尔群或素数阶循环群，采用加法记号。设 $M$ 与 $N$ 为 $G$ 上秩同为正整数 $n$ 的有限无自环拟阵，其中 $N$ 是稀疏铺砌拟阵。假设 $\\lvert E(M)\\rvert \\le \\lvert E(N)\\rvert$ 且 $0\\notin E(N)$。\n\n$M$ 是否必能匹配到 $N$？也就是说，对 $M$ 的任意有序基 $(a_1,\\ldots,a_n)$，是否必存在 $N$ 的一个有序基 $(b_1,\\ldots,b_n)$，使得对每个 $1\\le i\\le n$ 都有 $a_i+b_i\\notin E(M)$？",
+          "title": "阿贝尔群上的稀疏铺砌拟阵匹配（Aliabadi–Zerbib，问题 2.2）",
+          "value": "本题考察在论文所列的两类群上，基集大小的限制和目标拟阵的稀疏铺砌性质，是否足以把加法匹配推广到拟阵的基之间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi",
+          "Shira Zerbib"
+        ],
+        "locator": "Question 2.2 in Section 2, page 4 of arXiv version 3. See the conventions and Definition 1.3 in Section 1.2, page 2.",
+        "path": "README.md",
+        "prior_credit": "Mohsen Aliabadi and Shira Zerbib posed Question 2.2. The TrureTuring team formalized the integer counterexample for Question 2.7 and recorded its application to Question 2.2 in the accompanying dossier.",
+        "revision": "3adbcb90df38086384733de5f1f631232bc74aa7",
+        "sha256": "e211c759e468abab04a188edcdbb44a756e115894cf3ba171998569330b78df6"
+      },
+      "state": "preparing",
+      "target_digest": "0e3c7e4b5b00578c7186ff122b91416159bf302d433755c7a703651677d5b08d"
+    }
+  }
 }
