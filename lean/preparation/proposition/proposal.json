@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a torsion-free abelian group or a cyclic group of prime order, written additively.",
+      "id": "group",
+      "lean_fragment": "∀ (G : Type) [AddCommGroup G],\n    (IsAddTorsionFree G ∨ ∃ p : ℕ, Nat.Prime p ∧ Nonempty (G ≃+ ZMod p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M$ and $N$ be finite loopless matroids over $G$",
+      "id": "finite-loopless-matroids",
+      "lean_fragment": "∀ M N : Matroid G,\n      M.Finite → N.Finite → M.Loopless → N.Loopless →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M$ and $N$ be finite loopless matroids over $G$ of the same positive rank $n$",
+      "id": "positive-common-rank",
+      "lean_fragment": "M.Finite → N.Finite → M.Loopless → N.Loopless →\n      0 < M.eRank → M.eRank = N.eRank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matroid of rank $r$ is paving if every subset of its ground set of cardinality $r-1$ is independent. The condition is vacuous at rank zero.",
+      "id": "paving",
+      "lean_fragment": "let paving {G : Type} (P : Matroid G) : Prop :=\n    ∀ X ⊆ P.E, X.encard + 1 = P.eRank → P.Indep X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matroid $N$ is sparse paving if both $N$ and its dual $N^*$ are paving. The bases of the dual are the complements, in the ground set, of the bases of $N$.",
+      "id": "sparse-paving",
+      "lean_fragment": "0 < M.eRank → M.eRank = N.eRank →\n      (paving N ∧ paving N✶) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $\\lvert E(M)\\rvert \\le \\lvert E(N)\\rvert$ and $0 \\notin E(N)$.",
+      "id": "size-and-zero",
+      "lean_fragment": "M.E.ncard ≤ N.E.ncard → (0 : G) ∉ N.E →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $M$ be matched to $N$? That is, for every ordered basis $(a_1,\\ldots,a_n)$ of $M$, must there exist an ordered basis $(b_1,\\ldots,b_n)$ of $N$ such that $a_i+b_i\\notin E(M)$ for every $1\\le i\\le n$?",
+      "id": "ordered-basis-matching",
+      "lean_fragment": "∀ (n : ℕ) (a : Fin n → G),\n        Function.Injective a → M.IsBase (Set.range a) →\n        ∃ b : Fin n → G,\n          Function.Injective b ∧ N.IsBase (Set.range b) ∧\n            ∀ i, a i + b i ∉ M.E",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3adbcb90df38086384733de5f1f631232bc74aa7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the full affirmative answer to Question 2.2. Its two group alternatives and all allowed ground set sizes are explicit. Each ordered source basis requires its own ordered target basis, with the sum in each position outside the source ground set.",
+      "credit": "Mohsen Aliabadi and Shira Zerbib posed Question 2.2 in Matchings in matroids over abelian groups. The TrureTuring team formalized an integer counterexample to Question 2.7 and documented that the same counterexample refutes the broader Question 2.2.",
+      "motivation": "Matching finite sets in the additive group motivates a stronger question for matroid bases. Aliabadi and Zerbib ask whether a sparse paving target of the same positive rank and with at least as many ground elements, excluding zero, guarantees a match for every source basis over either of the two stated classes of groups.",
+      "statement": "Let $G$ be a torsion-free abelian group or a cyclic group of prime order, written additively. Let $M$ and $N$ be finite loopless matroids over $G$ of the same positive rank $n$, with $N$ sparse paving. Suppose that $\\lvert E(M)\\rvert \\le \\lvert E(N)\\rvert$ and $0 \\notin E(N)$.\n\nMust $M$ be matched to $N$? That is, for every ordered basis $(a_1,\\ldots,a_n)$ of $M$, must there exist an ordered basis $(b_1,\\ldots,b_n)$ of $N$ such that $a_i+b_i\\notin E(M)$ for every $1\\le i\\le n$?",
+      "title": "Matching to a sparse paving matroid over an abelian group (Aliabadi–Zerbib, Question 2.2)"
+    },
+    "zh": {
+      "contribution": "Lean 固定问题 2.2 的完整肯定陈述，保留两类环境群和基集大小不等式允许的全部情形。对每个有序源基要求存在一个有序目标基，且每一对对应元素的和均在源基集之外。",
+      "credit": "Mohsen Aliabadi 与 Shira Zerbib 在《Matchings in matroids over abelian groups》中提出问题 2.2。TrureTuring 团队形式化了否证问题 2.7 的整数反例，并在档案中说明该反例同样否证范围更广的问题 2.2。",
+      "motivation": "有限集合的加法匹配引出了拟阵的基能否匹配的问题。作者考察在无挠阿贝尔群或素数阶循环群中，若目标拟阵为同正秩的稀疏铺砌拟阵，目标基集至少与源基集一样大且不含零，源拟阵的每个基是否都能找到匹配。",
+      "statement": "设 $G$ 为无挠阿贝尔群或素数阶循环群，采用加法记号。设 $M$ 与 $N$ 为 $G$ 上秩同为正整数 $n$ 的有限无自环拟阵，其中 $N$ 是稀疏铺砌拟阵。假设 $\\lvert E(M)\\rvert \\le \\lvert E(N)\\rvert$ 且 $0\\notin E(N)$。\n\n$M$ 是否必能匹配到 $N$？也就是说，对 $M$ 的任意有序基 $(a_1,\\ldots,a_n)$，是否必存在 $N$ 的一个有序基 $(b_1,\\ldots,b_n)$，使得对每个 $1\\le i\\le n$ 都有 $a_i+b_i\\notin E(M)$？",
+      "title": "阿贝尔群上的稀疏铺砌拟阵匹配（Aliabadi–Zerbib，问题 2.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011744-9248-AliabadiZerbibSparsePavingMatroidMatchingOverAbelianGroups",
+  "review_scope": {
+    "boundary_cases": "Positive rank follows from Definition 1.3. The dual can have rank zero, where its paving test is vacuous. At rank one the paving test checks the empty subset. The size inequality includes equality, and zero exclusion applies to the target ground set.",
+    "correspondence": {
+      "conclusion": "Every ordering of every source basis admits a target basis ordered in the same number of positions. The sum at each position lies outside the entire source ground set.",
+      "correspondence": "The ground-set fields of matroids over the group type supply containment. Finite matroids give the usual natural-valued ground-set cardinalities. Injective functions on finite index types enumerate ordered bases and encode the paper’s matching condition at each index.",
+      "definitions": "Section 1.2 on page 2 supplies finite ground sets, the loopless convention, paving, dual bases as ground-set complements, and the ordered-basis relation in Definition 1.3. Remark 5.1 on page 13 reiterates the loopless convention.",
+      "hypotheses": "The two matroids are finite and loopless within the chosen additive abelian group. Their ranks coincide and are positive. The target and its dual are paving, the source ground set is at most as large as the target ground set, and zero is absent from the target ground set.",
+      "reviewer": "site-review-MuMyP9haB3Oscl3RUXEHZJ_CId8Y1uayNpUtrob6ImM",
+      "scope": "The target is the affirmative universal statement of the original authors’ Question 2.2, including both group classes and the whole size inequality. The separately numbered Questions 2.7 and 2.8 on page 5 concern remaining cases. The equal-size integer counterexample to Question 2.7 also refutes the universal assertion here.",
+      "source_statement": "Question 2.2 on page 4 asks whether a same-rank source matroid always matches a sparse paving target in either group class, subject to the displayed ground-set size bound and zero exclusion."
+    },
+    "dependencies": "The frozen statement uses Mathlib’s additive-group classes, additive equivalences, matroid rank, duality, independent sets, bases and finite-set cardinalities. The later disproof cites the TrureTuring declaration through the implication from Question 2.2 to Question 2.7.",
+    "domains": "The carrier ranges over additive commutative groups of the stated classes. The prime cyclic case uses an additive isomorphism to integers modulo a prime. Both finite matroids have ground sets within that common carrier.",
+    "nonvacuity": "The source has a basis and each finite basis admits an ordering. A nonempty finite group example within the hypotheses is a rank-one matroid on a nonzero singleton in a prime cyclic group. The dossier gives an admissible equal-size rank-two example over the integers.",
+    "preparer": "site-publication-3adbcb90df38086384733de5f1f631232bc74aa7",
+    "reviewer": "site-review-MuMyP9haB3Oscl3RUXEHZJ_CId8Y1uayNpUtrob6ImM",
+    "source_sha256": "e211c759e468abab04a188edcdbb44a756e115894cf3ba171998569330b78df6",
+    "target_digest": "0e3c7e4b5b00578c7186ff122b91416159bf302d433755c7a703651677d5b08d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi",
+      "Shira Zerbib"
+    ],
+    "locator": "Question 2.2 in Section 2, page 4 of arXiv version 3. See the conventions and Definition 1.3 in Section 1.2, page 2.",
+    "path": "README.md",
+    "prior_credit": "Mohsen Aliabadi and Shira Zerbib posed Question 2.2. The TrureTuring team formalized the integer counterexample for Question 2.7 and recorded its application to Question 2.2 in the accompanying dossier.",
+    "revision": "3adbcb90df38086384733de5f1f631232bc74aa7",
+    "sha256": "e211c759e468abab04a188edcdbb44a756e115894cf3ba171998569330b78df6"
+  },
+  "source_digest": "e211c759e468abab04a188edcdbb44a756e115894cf3ba171998569330b78df6",
+  "sources": {
+    "README.md": {
+      "sha256": "e211c759e468abab04a188edcdbb44a756e115894cf3ba171998569330b78df6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let paving {G : Type} (P : Matroid G) : Prop :=\n    ∀ X ⊆ P.E, X.encard + 1 = P.eRank → P.Indep X\n  ∀ (G : Type) [AddCommGroup G],\n    (IsAddTorsionFree G ∨ ∃ p : ℕ, Nat.Prime p ∧ Nonempty (G ≃+ ZMod p)) →\n    ∀ M N : Matroid G,\n      M.Finite → N.Finite → M.Loopless → N.Loopless →\n      0 < M.eRank → M.eRank = N.eRank →\n      (paving N ∧ paving N✶) →\n      M.E.ncard ≤ N.E.ncard → (0 : G) ∉ N.E →\n      ∀ (n : ℕ) (a : Fin n → G),\n        Function.Injective a → M.IsBase (Set.range a) →\n        ∃ b : Fin n → G,\n          Function.Injective b ∧ N.IsBase (Set.range b) ∧\n            ∀ i, a i + b i ∉ M.E\n",
+    "state": "preparing",
+    "target_digest": "0e3c7e4b5b00578c7186ff122b91416159bf302d433755c7a703651677d5b08d"
+  },
+  "target_id": "proposition"
+}

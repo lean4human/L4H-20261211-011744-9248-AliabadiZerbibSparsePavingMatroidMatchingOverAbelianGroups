@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Prime order two is included. The trivial group is torsion-free and has no admissible target of positive rank with zero excluded.",
+      "clause": "group",
+      "conclusion": "Both branches lead to the same required matchability statement for admissible pairs.",
+      "definitions": "For prime modulus, the additive group of the residue classes is cyclic of that prime order. Additive equivalence states this property for the chosen carrier.",
+      "dependencies": "The Lean encoding uses AddCommGroup, IsAddTorsionFree, Nat.Prime, ZMod and additive equivalences.",
+      "hypotheses": "The hypothesis is a disjunction of torsion freedom and the existence of such an additive equivalence.",
+      "nonvacuity": "The integer additive group and any additive group of prime-order residue classes supply actual carriers.",
+      "quantifiers": "The universal quantifier ranges over additive commutative groups, with an existential prime inside the second branch.",
+      "scope_and_credit": "Question 2.2 gives both classes in its opening sentence. The original authors are Mohsen Aliabadi and Shira Zerbib.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified ambient group may be infinite. Finiteness applies to each matroid ground set. The pair may have identical ground sets.",
+      "clause": "finite-loopless-matroids",
+      "conclusion": "The matchability conclusion ranges over all pairs in this finite loopless class that satisfy the remaining clauses.",
+      "definitions": "A Mathlib matroid on the group type has a ground set of group elements. Finite means that this ground set is finite, and loopless means its singletons are independent.",
+      "dependencies": "The ground-set field and the finite and loopless predicates are provided by Mathlib Matroid.",
+      "hypotheses": "Finiteness and looplessness are imposed separately on both the source and the target.",
+      "nonvacuity": "Finite uniform matroids on nonzero subsets provide instances, including pairs where the two matroids coincide.",
+      "quantifiers": "After choosing a group, the assertion ranges over every pair of matroids on its carrier satisfying the listed predicates.",
+      "scope_and_credit": "Section 1.2 on page 2 states the ground-set and finiteness conventions. Remark 5.1 confirms the paper-wide loopless assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank one is admitted. Definition 1.3 uses positive common rank for the matching relation.",
+      "clause": "positive-common-rank",
+      "conclusion": "A target basis must enumerate on the same position set as its given source basis.",
+      "definitions": "The extended rank of a finite matroid agrees with the size of any basis. A finite injective enumeration therefore has exactly that many positions.",
+      "dependencies": "Mathlib extended rank and finite basis cardinalities give the common natural rank used in the paper.",
+      "hypotheses": "The Lean premises require a positive source rank and the same rank in the target.",
+      "nonvacuity": "Positive-rank instances include finite rank-one uniform matroids supported on nonzero singletons.",
+      "quantifiers": "Each quantified pair is restricted by one equality of ranks and positivity of the source rank. Equality makes both ranks positive.",
+      "scope_and_credit": "Question 2.2 states same rank and Definition 1.3 on page 2 specifies positivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite matroid of rank zero has no subset with cardinality plus one equal to zero. At rank one the empty set is the unique test.",
+      "clause": "paving",
+      "conclusion": "Each subset meeting those two conditions must be independent in the same matroid.",
+      "definitions": "The extended cardinality plus one equals the extended rank exactly on subsets of the stated size for positive finite rank.",
+      "dependencies": "Mathlib supplies extended cardinality, extended rank and the independence predicate. The target defines paving directly.",
+      "hypotheses": "The condition on a subset is ground-set containment and the specified cardinality.",
+      "nonvacuity": "For rank two on a nonempty ground set, the paving predicate tests the actual singleton subsets.",
+      "quantifiers": "Paving universally quantifies over subsets of the given ground set having size one less than that matroid’s rank.",
+      "scope_and_credit": "The paving test follows the definition on pages 2 and 4 and applies to the target and its dual.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A free target has a rank-zero dual. The zero-rank convention applies to that dual even when the target itself has positive rank.",
+      "clause": "sparse-paving",
+      "conclusion": "Every admissible target must satisfy the independence conditions in both its original and its dual matroid.",
+      "definitions": "Mathlib duality takes complements of bases inside the same ground set. The two paving predicates use the ranks of their respective matroids.",
+      "dependencies": "The statement uses its local paving predicate together with the Mathlib matroid dual operation.",
+      "hypotheses": "The sparse paving premise is the conjunction of those two tests on the target side of the ordered pair.",
+      "nonvacuity": "Finite uniform matroids and their uniform duals satisfy these tests. The fixed integer witness gives a nonuniform instance.",
+      "quantifiers": "For each chosen target matroid, the paving subset test is required for that matroid and separately for its dual.",
+      "scope_and_credit": "Pages 2 and 4 define sparse paving. Question 2.2 places this condition on the target matroid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size bound includes equal sizes and every positive difference. It leaves source membership of zero unrestricted.",
+      "clause": "size-and-zero",
+      "conclusion": "This pair of premises restricts the instances for which the ordered-basis match is asserted.",
+      "definitions": "The natural cardinality fields count elements of the finite ground sets. Zero is the additive identity of the same carrier.",
+      "dependencies": "Natural cardinalities of both finite ground sets and ordinary set nonmembership express the two source conditions.",
+      "hypotheses": "The size comparison has the source on the smaller-or-equal side. The zero exclusion concerns the target ground set.",
+      "nonvacuity": "The dossier’s equal-size example over the integers satisfies the weak inequality and excludes zero from the target ground set.",
+      "quantifiers": "Both requirements apply to every pair considered under the ambient group hypotheses.",
+      "scope_and_credit": "Both premises are explicit in Question 2.2. Remark 2.3 on page 4 discusses the direction of the size bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified length zero has no source basis under positive rank. Both bases are allowed to vary with the matroids, and the target basis may vary with the chosen source ordering.",
+      "clause": "ordered-basis-matching",
+      "conclusion": "There is an injective map with target basis as its range, and every coordinate sum lies outside the whole source ground set.",
+      "definitions": "An injective map from the finite index set whose range is a basis represents an ordered basis. The Lean index labels and the paper’s one-based labels enumerate the same number of positions.",
+      "dependencies": "Finite index types, injectivity, set ranges, the matroid basis predicate and group addition implement Definition 1.3 directly.",
+      "hypotheses": "The source map is injective and its range is a source basis. The outer assumptions give equal positive rank, so the length of any such map is the common rank.",
+      "nonvacuity": "Each finite positive-rank source has an ordered basis. The recorded integer example supplies such a basis for which all admissible target orders fail.",
+      "quantifiers": "Every source basis ordering is universal. The target ordering is existential after the source ordering. The avoidance test is universal over their common index set.",
+      "scope_and_credit": "The relation is Definition 1.3 on page 2, with Remark 1.4 distinguishing ground-set avoidance from ordinary matching between the two bases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "027ab57c271b053e15e597846b0e6e73c217fe1f8fc9c4b1b011ed242c37c191",
+  "repository": "lean4human/L4H-20261211-011744-9248-AliabadiZerbibSparsePavingMatroidMatchingOverAbelianGroups",
+  "reviewer_operation": "site-review-MuMyP9haB3Oscl3RUXEHZJ_CId8Y1uayNpUtrob6ImM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target expresses the full affirmative reading of Question 2.2 on page 4 of version three. The audit checks both group classes and the complete size inequality as well as zero exclusion. It checks the finite and loopless conventions, positive common rank, ground-set containment, paving and duality, and all three quantifier levels of ordered-basis matching against Section 1.2 and Remark 5.1. The separately numbered remaining cases on page 5 do not narrow the scope of Question 2.2.",
+  "source_digest": "e211c759e468abab04a188edcdbb44a756e115894cf3ba171998569330b78df6",
+  "target_id": "proposition"
+}

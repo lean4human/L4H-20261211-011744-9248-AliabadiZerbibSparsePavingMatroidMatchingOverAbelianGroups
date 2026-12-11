@@ -24,6 +24,30 @@
           "value": "本题考察在论文所列的两类群上，基集大小的限制和目标拟阵的稀疏铺砌性质，是否足以把加法匹配推广到拟阵的基之间。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive rank follows from Definition 1.3. The dual can have rank zero, where its paving test is vacuous. At rank one the paving test checks the empty subset. The size inequality includes equality, and zero exclusion applies to the target ground set.",
+        "correspondence": {
+          "conclusion": "Every ordering of every source basis admits a target basis ordered in the same number of positions. The sum at each position lies outside the entire source ground set.",
+          "correspondence": "The ground-set fields of matroids over the group type supply containment. Finite matroids give the usual natural-valued ground-set cardinalities. Injective functions on finite index types enumerate ordered bases and encode the paper’s matching condition at each index.",
+          "definitions": "Section 1.2 on page 2 supplies finite ground sets, the loopless convention, paving, dual bases as ground-set complements, and the ordered-basis relation in Definition 1.3. Remark 5.1 on page 13 reiterates the loopless convention.",
+          "hypotheses": "The two matroids are finite and loopless within the chosen additive abelian group. Their ranks coincide and are positive. The target and its dual are paving, the source ground set is at most as large as the target ground set, and zero is absent from the target ground set.",
+          "reviewer": "site-review-MuMyP9haB3Oscl3RUXEHZJ_CId8Y1uayNpUtrob6ImM",
+          "scope": "The target is the affirmative universal statement of the original authors’ Question 2.2, including both group classes and the whole size inequality. The separately numbered Questions 2.7 and 2.8 on page 5 concern remaining cases. The equal-size integer counterexample to Question 2.7 also refutes the universal assertion here.",
+          "source_statement": "Question 2.2 on page 4 asks whether a same-rank source matroid always matches a sparse paving target in either group class, subject to the displayed ground-set size bound and zero exclusion."
+        },
+        "dependencies": "The frozen statement uses Mathlib’s additive-group classes, additive equivalences, matroid rank, duality, independent sets, bases and finite-set cardinalities. The later disproof cites the TrureTuring declaration through the implication from Question 2.2 to Question 2.7.",
+        "domains": "The carrier ranges over additive commutative groups of the stated classes. The prime cyclic case uses an additive isomorphism to integers modulo a prime. Both finite matroids have ground sets within that common carrier.",
+        "evidence": {
+          "audit_sha256": "4aa46af33d58b19b9b477810b1894404df26200658af4f8e368e947a59a7951a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "027ab57c271b053e15e597846b0e6e73c217fe1f8fc9c4b1b011ed242c37c191"
+        },
+        "nonvacuity": "The source has a basis and each finite basis admits an ordering. A nonempty finite group example within the hypotheses is a rank-one matroid on a nonzero singleton in a prime cyclic group. The dossier gives an admissible equal-size rank-two example over the integers.",
+        "preparer": "site-publication-3adbcb90df38086384733de5f1f631232bc74aa7",
+        "reviewer": "site-review-MuMyP9haB3Oscl3RUXEHZJ_CId8Y1uayNpUtrob6ImM",
+        "source_sha256": "e211c759e468abab04a188edcdbb44a756e115894cf3ba171998569330b78df6",
+        "target_digest": "0e3c7e4b5b00578c7186ff122b91416159bf302d433755c7a703651677d5b08d"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi",
@@ -35,7 +59,7 @@
         "revision": "3adbcb90df38086384733de5f1f631232bc74aa7",
         "sha256": "e211c759e468abab04a188edcdbb44a756e115894cf3ba171998569330b78df6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0e3c7e4b5b00578c7186ff122b91416159bf302d433755c7a703651677d5b08d"
     }
   }
